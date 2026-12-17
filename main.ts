@@ -12,6 +12,14 @@ for (const post of parsed.posts) {
     throw new Error(`Invalid post URL: ${String(post)}`);
   }
 }
+const uniquePosts = new Set(parsed.posts as string[]);
+if (uniquePosts.size !== parsed.posts.length) {
+  throw new Error("POSTS.json must not repeat a post URL");
+}
+const handles = new Set((parsed.posts as string[]).map((post) => post.split("/")[3]));
+if (handles.size !== 1) {
+  throw new Error("All Boost X posts must come from one X account");
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/posts.json`, raw);
 console.log(`Validated ${parsed.posts.length} Boost X posts for make.fun`);
